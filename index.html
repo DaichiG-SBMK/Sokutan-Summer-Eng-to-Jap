@@ -365,12 +365,12 @@
         // 1行目をタイトルとして使用
         const titleElem = document.getElementById('pageTitle');
         if (lines.length > 0) {
-          const t = lines[0].trim();
-          titleElem.textContent = t || '英単語４択クイズ（英→日）';
+          const raw = lines[0].trim();
+          const noTrailingCommas = raw.replace(/,+$/, '');
+          titleElem.textContent = noTrailingCommas || '英単語４択クイズ（英→日）';
         } else {
           titleElem.textContent = '英単語４択クイズ（英→日）';
         }
-
         // 2行目以降をデータとして読み込む（2行目はヘッダー行想定）
         for (let i = 2; i < lines.length; i++) {
           const cols = lines[i].split(',');
